@@ -580,6 +580,7 @@ export interface ApiGlossaryItemGlossaryItem
     draftAndPublish: true;
   };
   attributes: {
+    author: Schema.Attribute.Relation<'oneToOne', 'api::author.author'>;
     blocks: Schema.Attribute.DynamicZone<
       [
         'youtube.video-embed',
@@ -590,6 +591,11 @@ export interface ApiGlossaryItemGlossaryItem
         'fightcore.move-embed',
       ]
     >;
+    characters: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::character.character'
+    >;
+    cover: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
