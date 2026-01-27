@@ -441,6 +441,7 @@ export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
     articles: Schema.Attribute.Relation<'oneToMany', 'api::article.article'>;
     avatar: Schema.Attribute.Media<'images' | 'files' | 'videos'>;
     bio: Schema.Attribute.Text;
+    bluesky: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -458,9 +459,13 @@ export interface ApiAuthorAuthor extends Struct.CollectionTypeSchema {
       'manyToMany',
       'api::resource.resource'
     >;
+    twitch: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    website: Schema.Attribute.String;
+    x: Schema.Attribute.String;
+    youtube: Schema.Attribute.String;
   };
 }
 
@@ -590,6 +595,10 @@ export interface ApiGlossaryItemGlossaryItem
         'shared.media',
         'fightcore.move-embed',
       ]
+    >;
+    categories: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::category.category'
     >;
     characters: Schema.Attribute.Relation<
       'oneToMany',

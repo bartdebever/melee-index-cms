@@ -47,6 +47,21 @@
       "relation": "manyToMany",
       "target": "api::resource.resource",
       "mappedBy": "authors"
+    },
+    "website": {
+      "type": "string"
+    },
+    "youtube": {
+      "type": "string"
+    },
+    "twitch": {
+      "type": "string"
+    },
+    "x": {
+      "type": "string"
+    },
+    "bluesky": {
+      "type": "string"
     }
   }
 }

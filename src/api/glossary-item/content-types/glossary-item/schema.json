@@ -41,6 +41,11 @@
       "relation": "oneToMany",
       "target": "api::character.character"
     },
+    "categories": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::category.category"
+    },
     "blocks": {
       "type": "dynamiczone",
       "components": [
